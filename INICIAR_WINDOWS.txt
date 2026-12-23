@@ -1,0 +1,12 @@
+PANADERÍA ANA — NUEVA VERSIÓN GRATUITA
+
+1. En la terminal del proyecto anterior: Ctrl + C.
+2. Extrae este ZIP en otra carpeta. Abre panaderia-ana en VS Code.
+3. Abre una terminal y escribe:
+
+   npm.cmd run dev
+
+4. Abre http://localhost:3000
+
+No necesitas npm install ni Supabase para arrancar.
+Para crear un administrador y publicar en GitHub Pages, lee README.md.

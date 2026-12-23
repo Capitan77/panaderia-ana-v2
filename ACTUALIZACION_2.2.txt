@@ -1,0 +1,16 @@
+PANADERÍA ANA — VERSIÓN 2.2
+
+- 50 productos iniciales editables: 44 de Carta y 6 de Colección de la casa.
+- Fotografías locales WebP, formato 1200 × 1200, fondo blanco; los recortes de las referencias originales no adquieren resolución nativa adicional al ampliarlos. El material de colección se generó como referencia conceptual, no representa artículos fabricados.
+- Siete banners administrables, incluyendo los anuncios recortados de las imágenes suministradas. El administrador puede elegir imagen sola o texto HTML superpuesto. Imágenes optimizadas con ancho de archivo de 1920 px donde corresponde.
+- Historia con cuatro recursos fotográficos, sin afirmar una historia comercial real.
+- Tarjetas refinadas en ambos temas. Filtro superpuesto, cuatro columnas, splash y notificaciones conservados.
+- Administrador con listado visual y un solo formulario para nombre, descripción, fotografía, categoría, precio, puntos, stock y presentación principal. Las presentaciones adicionales se gestionan por separado.
+- El catálogo usa IDs estables y restricciones de SKU/slug. La migración local conserva usuarios, pedidos, puntos, stock, precios y ediciones previas. Completa las imágenes de los registros iniciales sin editar y agrega nuevos productos. Los tres productos originales sin fotografía de referencia (Cheesecake, Café latte y Chocolate caliente) se ocultan si siguen intactos; no se eliminan del historial.
+- Sin servicios externos ni nuevas instalaciones necesarias para ejecutar.
+
+INICIO: detén el servidor anterior, descomprime la nueva carpeta, copia la carpeta data desde la versión anterior con el servidor detenido (si quieres conservar tus registros), abre la nueva carpeta en VS Code y ejecuta npm.cmd run dev.
+
+ADMIN: crea una cuenta en la tienda, abre otra terminal en la carpeta y ejecuta npm.cmd run admin -- TU_CORREO. Cierra sesión y vuelve a entrar. Mi cuenta > Administración. En la versión pública de GitHub Pages usa Explorar tienda y administración.
+
+Fuentes: fotografías extraídas de las referencias entregadas por Ismael; colección conceptual generada. Los precios, puntos y existencias iniciales son ejemplos. Para publicación pública comprueba derechos de uso de las imágenes ajenas, o reemplázalas por fotografías propias. Los banners conservan el idioma y los diseños de sus referencias. La versión pública de portafolio no comparte SQLite y no realiza cobros reales.

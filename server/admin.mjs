@@ -1,0 +1,2 @@
+import {openDb,transaction} from './db.mjs';
+const email=(process.argv[2]||'').trim().toLowerCase();if(!email){console.error('Uso: npm run admin -- correo@ejemplo.com');process.exit(1);}const db=openDb();try{await transaction(db,s=>{const u=s.users.find(x=>x.email===email);if(!u)throw new Error('Primero registra la cuenta en la tienda.');u.role='admin';});console.log('Administrador habilitado. Vuelve a iniciar sesión.');}catch(e){console.error(e.message);process.exitCode=1;}finally{db.close();}

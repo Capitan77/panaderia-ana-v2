@@ -1,0 +1,11 @@
+PANADERÍA ANA — VERSIÓN 2.3
+
+- Carrusel automático cada 7 segundos. Se eliminaron las palabras Reproducir y Pausar de los controles; se mantienen flechas, indicadores y un pequeño icono accesible de pausa/reanudación. Tras elegir un anuncio, se reinicia el intervalo. Se respeta la preferencia de movimiento reducido y se pausa al mantener el puntero sobre el banner.
+- Cabecera estable: reserva el espacio de la barra de desplazamiento, evita que los controles se encojan y evita el desplazamiento animado al navegar a otra pantalla.
+- Menú móvil vertical, superpuesto, con una opción por fila. Cierra al elegir un enlace, al tocar fuera, al presionar Escape o al pulsar su botón. No desplaza el contenido de la página.
+- Ajustes de ancho y separación para pantallas estrechas. El filtro de categorías y las columnas responsivas de la versión anterior se conservan.
+- Sin cambios a SQLite, datos, catálogo, sistema de cuentas ni administración.
+
+VERIFICACIÓN: compilación del bundle correcta; 34 pruebas automatizadas aprobadas. Pruebas de navegador Chromium con la interfaz aislada: avance automático, avance tras selección manual, control de pausa; posiciones del header comparadas entre Carta, Colección, Historia, Ayuda, Carrito e Inicio de sesión a 1920, 1440, 1366, 1024 y 901 px; menú vertical sin desplazar la cabecera ni el contenido a 900, 768, 650, 390 y 320 px. Sin desbordamiento horizontal en estas comprobaciones. No se probó en dispositivos físicos ni en todos los navegadores.
+
+INICIO: detén el servidor anterior (Ctrl+C), descomprime el ZIP, conserva una copia de la carpeta data si ya tienes registros y cópiala a la nueva carpeta con el servidor detenido. Abre panaderia-ana en VS Code y ejecuta npm.cmd run dev. Visita http://localhost:3000. No necesita instalar dependencias adicionales para arrancar.

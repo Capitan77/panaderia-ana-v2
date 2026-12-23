@@ -1,0 +1,21 @@
+PANADERÍA ANA — ACTUALIZACIÓN 2.4
+
+Instalación sobre la versión 2.3:
+1. Si el servidor está abierto, detenlo con Ctrl+C.
+2. Extrae este ZIP dentro de la carpeta existente panaderia-ana (la que contiene package.json y el repositorio .git). Acepta reemplazar los archivos. No borres .git ni data.
+3. En la terminal de esa carpeta ejecuta npm.cmd run dev y abre http://localhost:3000 para revisar. La interfaz compilada ya está incluida; no necesitas instalar dependencias.
+4. Para publicar, ejecuta git status, verifica los cambios y ejecuta:
+   git add components/ShopApp.tsx components/Purchase.tsx lib/domain/rules.mjs tests/domain.test.mjs docs/styles.css docs/bundle.js docs/index.html package.json ACTUALIZACION_2.4.txt
+   git commit -m "Corregir responsive y formularios iOS"
+   git push origin main
+5. Comprueba el despliegue de GitHub Pages en Actions y vuelve a abrir la web. Si el navegador conserva archivos antiguos, recarga la página. Se cambió la versión de los recursos a 2.4.
+
+Cambios:
+- Se elimina la franja de portafolio de debajo de la cabecera; se conserva una nota informativa discreta en el footer de la versión pública. Se mantienen las advertencias sobre datos y pagos en los lugares correspondientes.
+- Fecha y horario en filas independientes en móvil y tablet, campos con ancho flexible, fecha nativa compatible con Safari, textos de al menos 16 px en los campos de edición de dispositivos táctiles y pantallas de hasta 1024 px. No se deshabilita el zoom manual ni el desplazamiento necesario para mostrar el teclado.
+- Se ofrece la primera fecha con horario disponible cuando no quedan horas para hoy. Se puede elegir otra fecha; no se confirma una hora automáticamente. El servidor sigue comprobando disponibilidad y capacidad.
+- Carrusel con altura uniforme entre anuncios a un mismo tamaño de pantalla. Se conserva la imagen completa de los banners, con fondo neutro cuando corresponde.
+- Transiciones de página sin desplazamiento vertical, ajustes en formularios, botones, cuadrículas y panel administrativo.
+- Sin cambios a los datos guardados, productos, imágenes, autenticación ni configuración del repositorio.
+
+Verificación: compilación correcta y 37 pruebas automatizadas aprobadas. Revisión aislada en Chromium de pantallas de 320, 375, 390, 414, 650, 768, 900, 1024, 1440 y 1920 px, con comprobaciones de solapamiento, desbordamiento, tamaños de fuente y altura del carrusel. La navegación real en Safari de iPhone y el comportamiento de su teclado requieren verificación en un dispositivo físico; no se garantiza ausencia de todos los posibles problemas en todos los dispositivos.

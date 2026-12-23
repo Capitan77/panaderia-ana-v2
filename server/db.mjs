@@ -1,0 +1,11 @@
+import {DatabaseSync} from 'node:sqlite';
+import {mkdirSync} from 'node:fs';
+import {dirname,resolve} from 'node:path';
+import {seed} from '../lib/local/seed.mjs';
+import {upgradeCatalog} from '../lib/local/catalog-upgrade.mjs';
+export const dbPath=resolve(process.env.ANA_DB||'data/ana.sqlite');
+export function openDb(file=dbPath){if(file!==':memory:')mkdirSync(dirname(file),{recursive:true});const db=new DatabaseSync(file);db.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS records (collection TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL CHECK(json_valid(payload)), PRIMARY KEY(collection,id)); CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT);');
+ db.exec('BEGIN IMMEDIATE');try{if(!db.prepare("SELECT value FROM metadata WHERE key='initialized'").get()){save(db,seed());db.prepare("INSERT INTO metadata VALUES('initialized','1')").run();db.prepare("INSERT INTO metadata VALUES('catalog_v3','1')").run();}else if(!db.prepare("SELECT value FROM metadata WHERE key='catalog_v3'").get()){save(db,upgradeCatalog(load(db)));db.prepare("INSERT INTO metadata VALUES('catalog_v3','1')").run();}db.exec('COMMIT');}catch(e){db.exec('ROLLBACK');throw e;}return db;}
+export function load(db){const s=Object.fromEntries(Object.keys(seed()).map(k=>[k,[]]));for(const row of db.prepare('SELECT collection,payload FROM records ORDER BY rowid').all()){if(s[row.collection])s[row.collection].push(JSON.parse(row.payload));}return s;}
+export function save(db,s){const put=db.prepare('INSERT INTO records(collection,id,payload) VALUES(?,?,?) ON CONFLICT(collection,id) DO UPDATE SET payload=excluded.payload WHERE payload<>excluded.payload');const del=db.prepare('DELETE FROM records WHERE collection=? AND id=?');const old=db.prepare('SELECT id FROM records WHERE collection=?');for(const [k,rows] of Object.entries(s)){const ids=new Set(rows.map(x=>String(x.id)));for(const x of old.all(k))if(!ids.has(x.id))del.run(k,x.id);for(const x of rows)put.run(k,String(x.id),JSON.stringify(x));}}
+export async function transaction(db,fn){db.exec('BEGIN IMMEDIATE');try{const s=load(db);const result=await fn(s);save(db,s);db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}}

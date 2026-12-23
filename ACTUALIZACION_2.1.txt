@@ -1,0 +1,10 @@
+PANADERÍA ANA · VERSIÓN 2.1
+
+1. Detén el servidor anterior con Ctrl+C.
+2. Descomprime el ZIP. Para conservar los datos locales, copia la carpeta data de la versión anterior a la nueva carpeta panaderia-ana con el servidor detenido (si existe). También puedes sobrescribir los archivos de la versión anterior sin eliminar data.
+3. Abre panaderia-ana en Visual Studio Code y ejecuta npm.cmd run dev.
+4. Abre http://localhost:3000 y recarga con Ctrl+F5.
+
+Cambios: pantalla inicial animada con el logo; notificaciones de éxito, información y error con cierre y barra de duración; filtro de categorías superpuesto sin cambiar la cuadrícula; footer al final de la ventana; contraseña mínima de ocho caracteres en registro y recuperación; transiciones de navegación, carrusel y menús. Conserva los datos, imágenes y configuraciones de la base de datos anterior. Sin servicios externos.
+
+Verificación: 31 pruebas automatizadas pasaron; interfaz comprobada en Chromium con recursos locales embebidos (no se verificó el navegador del usuario ni una publicación real). Se conservan las limitaciones de pago local y fotografías pendientes. Utiliza credenciales ficticias para el portafolio, no contraseñas reales.

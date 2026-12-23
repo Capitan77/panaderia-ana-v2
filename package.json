@@ -1,0 +1,1 @@
+{"name":"panaderia-ana-local","version":"2.4.0","private":true,"type":"module","engines":{"node":">=22.16.0"},"scripts":{"dev":"node server/index.mjs","start":"node server/index.mjs","admin":"node server/admin.mjs","test":"node --test tests/*.test.mjs","build":"node scripts/build.cjs"},"devDependencies":{"typescript":"^5.9.3"}}
